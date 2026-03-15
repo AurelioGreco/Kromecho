@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KROMECHO</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-over-screen">
+        <div class="animated-text">GAME OVER</div>
+        <button class="home-btn" onclick="goToHome()">HOME</button>
+    </div>
+    <div class="info-panel">
+        <h1>KROMECHO</h1>
+        <div id="status">Tap a color to start!</div>
+        <div id="highscore-display">Record: 0</div>
+    </div>
+    <div class="grid">
+        <div class="btn red" id="red" onclick="userClick('red')"></div>
+        <div class="btn blue" id="blue" onclick="userClick('blue')"></div>
+        <div class="btn green" id="green" onclick="userClick('green')"></div>
+        <div class="btn yellow" id="yellow" onclick="userClick('yellow')"></div>
+    </div>
+    <div class="controls">
+        <button id="vibrate-toggle" onclick="toggleVibration()">Vibration: OFF</button>
+        <button id="quit-btn" onclick="goToHome()">END OF GAME</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

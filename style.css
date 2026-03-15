@@ -1,0 +1,149 @@
+/* Stili Generali */
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #4b6584;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Schermata Game Over Overlay */
+#game-over-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: none; /* Gestito via JavaScript */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+/* Testo Game Over con Animazione Arcobaleno Coerente */
+.animated-text {
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+    
+    /* Definizione del gradiente */
+    background: linear-gradient(to right, #ff4757, #ffa502, #2ed573, #1e90ff);
+    
+    /* Proprietà di clip per il testo (Coerenza Cross-Browser) */
+    background-clip: text; 
+    -webkit-background-clip: text; 
+    
+    /* Colore del testo trasparente per mostrare il gradiente sottostante */
+    color: transparent;
+    -webkit-text-fill-color: transparent; 
+    animation: rainbow 2s linear infinite;
+}
+
+@keyframes rainbow {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+}
+
+/* Pulsante Home */
+.home-btn {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    background-color: #f1c40f;
+    color: #2c3e50;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(241, 196, 15, 0.4);
+}
+
+/* Pannello Info e Griglia di Gioco */
+.info-panel { margin-bottom: 15px; }
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    width: 80vw;
+    max-width: 300px;
+    aspect-ratio: 1/1;
+}
+
+.btn {
+    border-radius: 20px;
+    border: 6px solid #2d3e50; /* Leggermente più scuro dello sfondo */
+    cursor: pointer;
+    transition: 0.1s;
+}
+
+.btn:active { transform: scale(0.95); }
+
+/* Colori dei tasti */
+.red { background-color: #ff4757; }
+.blue { background-color: #1e90ff; }
+.green { background-color: #2ed573; }
+.yellow { background-color: #ffa502; }
+
+/* Stato attivo (quando il tasto lampeggia) */
+.active {
+    opacity: 0.3;
+    border-color: white;
+    transform: scale(1.05);
+}
+
+/* Pulsante Vibrazione */
+#vibrate-toggle {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: none;
+    background-color: #7f8c8d;
+    color: white;
+    font-weight: bold;
+}
+
+.vibe-on { background-color: #e67e22 !important; }
+
+/* Contenitore per i tasti di controllo sotto la griglia */
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+    align-items: center;
+}
+
+/* Stile per il tasto Fine Partita */
+#quit-btn {
+    padding: 10px 25px;
+    border-radius: 50px;
+    border: 2px solid #c0392b;
+    background-color: transparent;
+    color: #f1c40f; /* Giallo per richiamare il titolo */
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#quit-btn:active {
+    background-color: #c0392b;
+    color: white;
+}
+
+h1 { 
+    font-size: 2.2rem; 
+    margin: 10px; 
+    color: #f1c40f; 
+    letter-spacing: 5px; 
+    text-transform: uppercase;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3); /* Aggiunge profondità */
+}
+#status { font-size: 1rem; min-height: 1.2rem; }
